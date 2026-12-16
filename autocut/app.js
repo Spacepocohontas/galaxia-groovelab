@@ -1,5 +1,5 @@
 import {PRESETS,EFFECTS,TRANSITIONS,MOTIONS,clamp,fmt,summarizeAudio,parseDirection,makePlan,findSegment,assertContinuous} from './engine.mjs';
-import {drawShot,drawTreatment,drawCutOverlay,transitionMix} from './effects.mjs';
+import {drawShot,drawTreatment,drawCutOverlay,drawVisualizerOverlay,transitionMix} from './effects.mjs';
 import {syncDecision,videoDelayTarget,drawIntervalFor,syncStatus} from './sync.mjs';
 import {analyzeSound,sampleFootage,suggestMusicVideo} from './director.mjs';
 import {LipMotion} from './lip-sync.mjs';
@@ -463,6 +463,13 @@ function renderFrame(time){
    drawTreatment(ctx,canvas,{...segment,effect:segment.secondaryEffect,intensity:(segment.intensity||.7)*.5},time,$('safeFlash').checked);
  }
  if(!reducedPreview)drawCutOverlay(ctx,canvas,segment,time,$('safeFlash').checked);
+ if($('visualizerEnabled')?.checked && state.analysis){
+   drawVisualizerOverlay(ctx,canvas,state.analysis,time,{
+     mode:$('visualizerMode').value,
+     opacity:Number($('visualizerOpacity').value)/100,
+     color:$('visualizerColor').value
+   });
+ }
  state.hasGoodFrame=true;
  if($('lipSyncToggle').checked && state.lip.ready && media.kind==='video'){
    try{
@@ -729,6 +736,10 @@ $('variation').addEventListener('change',()=>{if(state.audioBuffer&&state.media.
 $('avoidRepeats').addEventListener('change',()=>{if(state.audioBuffer&&state.media.length)createPlan(true)});
 $('dynamics').addEventListener('change',()=>{if(state.audioBuffer&&state.media.length)createPlan(true)});
 $('safeFlash').addEventListener('change',()=>renderFrame(state.position));
+for(const id of ['visualizerEnabled','visualizerMode','visualizerOpacity','visualizerColor']){
+  $(id).addEventListener('input',()=>renderFrame(state.position));
+  $(id).addEventListener('change',()=>renderFrame(state.position));
+}
 for(const key of ['mixStyles','shuffleFx','shuffleMotion','shuffleTransitions','doubleFx']){
   $(key).addEventListener('change',()=>{if(state.audioBuffer&&state.media.length)createPlan(true)});
 }
