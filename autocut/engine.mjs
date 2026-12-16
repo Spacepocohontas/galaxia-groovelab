@@ -6,7 +6,8 @@ export const EFFECTS = [
   'natural', 'punch', 'noir', 'glitch', 'dream', 'vhs', 'bloom', 'cyber',
   'duotone', 'grain', 'monochrome', 'neon', 'filmBurn', 'ghost', 'kaleido',
   'mirror', 'split', 'pixel', 'solarize', 'halftone', 'blur', 'chrome',
-  'scanline', 'vignette'
+  'scanline', 'vignette', 'chromatic', 'prism', 'lensFlare', 'lightLeak',
+  'embers', 'rain', 'sparks', 'electric', 'ripple', 'radialBurst', 'edgeGlow', 'glowPulse'
 ];
 export const TRANSITIONS = [
   'cut', 'flash', 'dissolve', 'glitch', 'whipLeft', 'whipRight', 'zoom',
