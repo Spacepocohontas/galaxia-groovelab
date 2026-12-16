@@ -118,6 +118,15 @@
         </div>
         <p id="lagReadout" class="lag-readout">Audio drives the timeline. AutoCut adjusts muted video playback without repeated frame seeking.</p>
       </div>
+      <section class="visualizer-box" aria-label="Music-reactive video visualizer">
+        <div class="visualizer-head"><strong>✦ Video visualizer overlay</strong><label class="visualizer-switch"><input id="visualizerEnabled" type="checkbox" checked><span>ON</span></label></div>
+        <div class="visualizer-controls">
+          <label>STYLE<select id="visualizerMode"><option value="bars">Neon equalizer bars</option><option value="spectrum">Spectrum wall</option><option value="waveform">Floating waveform</option><option value="circular">Circular halo</option><option value="pulse">Pulse ring</option><option value="off">Off</option></select></label>
+          <label>COLOR<select id="visualizerColor"><option value="#e9a4ff">Violet / pink</option><option value="#75e8ff">Electric ice</option><option value="#ffb36f">Ember gold</option><option value="#8dffcf">Acid mint</option><option value="#ffffff">Pure white</option></select></label>
+          <label class="visualizer-opacity">OPACITY <input id="visualizerOpacity" type="range" min="10" max="100" value="72"></label>
+        </div>
+        <p>Reacts to your soundtrack and is included in the exported video. Runs locally on your device.</p>
+      </section>
       <p class="preview-hint">Original song audio remains the master clock. Preview draws frames at an adaptive rate; export keeps its own quality setting.</p>
      </section>
      <section class="panel lip-panel" id="freeLipSection"><div class="panel-heading"><div><span class="section-number">FREE · AUTOMATIC</span><h2>Auto Lip-Sync · No credits</h2></div></div>
